@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Un cadeau t'attend dans Chut</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f1ff;font-family:system-ui,sans-serif;color:#2b2140;text-align:center}
+  main{max-width:420px;padding:28px}
+  h1{font-size:1.5rem;margin:.2em 0}
+  a.bouton{display:block;margin:22px 0 10px;padding:16px;border-radius:16px;background:#7a4cf0;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 5px 0 #5a35b8}
+  p{line-height:1.45}
+  code{display:block;word-break:break-all;background:#fff;border-radius:12px;padding:10px;font-size:.72rem;text-align:left;margin:8px 0}
+  small{color:#6d6288}
+</style>
+</head>
+<body>
+<main>
+  <div style="font-size:3rem">🎁</div>
+  <h1>Un cadeau t'attend dans Chut !</h1>
+  <a id="ouvrir" class="bouton" href="#">Ouvrir dans Chut</a>
+  <p id="aide"><small>Si Chut ne s'ouvre pas : copie le code ci-dessous, ouvre Chut, et Mimo le trouvera tout seul.</small></p>
+  <code id="code"></code>
+  <p><small>Pas encore Chut ? <a href="https://github.com/Niakimbo22/chut-releases/releases/latest">Installe-le ici</a>.</small></p>
+</main>
+<script>
+(function () {
+  // Le code est dans le fragment (#CHUT-…) : il ne part jamais vers le serveur.
+  var code = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+  if (!/^CHUT-[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{12}$/.test(code)) {
+    document.getElementById("ouvrir").style.display = "none";
+    document.getElementById("aide").textContent = "Ce lien est incomplet : demande à Nico de te le renvoyer.";
+    return;
+  }
+  document.getElementById("code").textContent = code;
+  var lien = "intent://cadeau/" + code + "#Intent;scheme=chut;package=fr.niakimbo.chut;end";
+  var bouton = document.getElementById("ouvrir");
+  bouton.href = /Android/i.test(navigator.userAgent) ? lien : "chut://cadeau/" + code;
+  if (/Android/i.test(navigator.userAgent)) setTimeout(function () { location.href = lien; }, 400);
+})();
+</script>
+</body>
+</html>
